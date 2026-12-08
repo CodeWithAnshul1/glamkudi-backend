@@ -113,8 +113,30 @@ const Loggin= async(req ,res)=>{
     }
 }
 
+const addnewaddress=async(req,res)=>{
+    const {name ,add ,phone}=req.body;
+    try{
+
+        if(!name ||!add ||!phone)  return res.json({message :"all field are required "});
+    
+        req.user.addresses.push(
+            {
+                fullName:name,
+                phone:phone,
+                address:add
+            }
+        )
+        await req.user.save();
+        return  res.status(201).json({message :"address save successfully"});
+    }
+    catch(err){
+        console.log(err);
+        return res.json({message :"internal server  error"});
+    }
+};
+
 const me=async(req ,res)=>{
-    console.log(req.user);
+    // console.log(req.user);
   
     return res.status(200).json({
         message:true,
@@ -122,5 +144,26 @@ const me=async(req ,res)=>{
 
 };
 
+const deleteAddress = async(req , res)=>{
+   try {const {id}=req.params;
+             const user =  await User.findByIdAndUpdate(
+                req.user.id,
+                    {
+                     $pull:{
+                             addresses : {_id : id}
+                           }
+                    }
+                ,
+                {new :true}
+            )
+            if(!user) return res.status(404).json({message:"user not found"});
+            return res.status(200).json({message:"user address deleted successfully"});
+        //  console.log(id);
+        }catch(err){
+            console.log(err);
+            return res.json({message:"internal server error"});
+        }
+};
 
-export  {createacc,verify,Loggin,me};
+
+export  {createacc,verify,Loggin,me,addnewaddress,deleteAddress};

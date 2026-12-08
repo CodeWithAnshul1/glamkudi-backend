@@ -1,4 +1,5 @@
 import mongoose  from "mongoose";
+import AddressSchema from "./Address.js";
 
 const UserSchema = new mongoose.Schema({
     name:{
@@ -27,6 +28,12 @@ const UserSchema = new mongoose.Schema({
     verified:{
         type:Boolean,
         default:false,
+
+    },
+
+    addresses:{
+        type:[AddressSchema],
+        default:[]
 
     }
 

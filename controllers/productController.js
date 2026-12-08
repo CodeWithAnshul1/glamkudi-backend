@@ -27,7 +27,7 @@ const createProduct = async (req, res)=>{
       stream.end(req.file.buffer);
     });
 
-    console.log("Cloudinary URL:", result.secure_url);
+    // console.log("Cloudinary URL:", result.secure_url);
      console.timeEnd("cloudinary-upload");
      const product = await  Product.create({
       title:title,
@@ -43,7 +43,7 @@ const createProduct = async (req, res)=>{
 
 
   } catch (error) {
-    console.log(error);
+    // console.log(error);
     res.status(500).json({
       message: "product upload failed",
     });
@@ -67,7 +67,7 @@ const fatchproduct =async( req,res)=>{
     });
   }
   catch(err){
-    console.log(err);
+    // console.log(err);
 
    return res.status(500).json({
       success:"false",
@@ -86,12 +86,12 @@ const productdetail= async(req ,res)=>{
   
     const product = await Product.findById(id);
     if(!product) return res.status(404).json({message:"not found"});
-    console.log(product);
+    // console.log(product);
 
    return res.status(200).json({product:product});
   
   }catch(err){
-    console.log(err);
+    // console.log(err);
    return  res.status(500).json({message:"internal server error"})
   }
 
