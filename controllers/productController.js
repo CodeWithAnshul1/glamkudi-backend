@@ -96,6 +96,27 @@ const productdetail= async(req ,res)=>{
   }
 
 
+};
+
+const search_product = async(req, res)=> {
+   try {
+    const {search} = req.query;
+    console.log(search);
+    const result = await Product.find({
+      title : {$regex : search.trim() , $options :"i" }
+    });
+    console.log(result);
+
+    if(result.length>0) return res.json({product : result});
+    return res.json({message :"no result found "});
+   }catch(err){
+    console.log(err);
+    return res.json({message : "internal server error"});
+
+
+   }
+
 }
+
 export  {
-    createProduct ,fatchproduct ,productdetail};
+    createProduct ,fatchproduct ,productdetail,search_product};
